@@ -1,0 +1,18 @@
+title: Local or Domain User Account Created
+id: 6ecd84a6-88db-4eb9-90ab-1c00b2e3eac6
+name: user_created
+status: stable
+description: A user account was created (4720).
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.persistence
+  - attack.t1136
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+level: low

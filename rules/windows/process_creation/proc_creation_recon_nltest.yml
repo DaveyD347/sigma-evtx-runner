@@ -1,0 +1,22 @@
+title: Discovery - nltest Domain Trust or DC Lookup
+id: 7e8ea524-4f3d-422b-8c63-d1f2484ff417
+name: recon_nltest
+status: test
+description: nltest enumerating domain controllers or trusts.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.discovery
+  - attack.t1482
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\nltest.exe'
+    CommandLine|windash|contains:
+      - '/dclist'
+      - '/domain_trusts'
+      - '/all_trusts'
+  condition: selection
+level: low

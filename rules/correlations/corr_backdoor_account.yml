@@ -1,0 +1,26 @@
+title: New Account Added to a Privileged Group
+id: ba03ae9e-7309-4b5a-8613-df03cf7f95f8
+status: test
+description: |
+  An account was created and then added to a privileged group within 15 minutes.
+  The two events name the account differently (TargetUserName in 4720, MemberName
+  as a DN in 4728/4732), so the rule groups by the account SID through aliases.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.persistence
+  - attack.t1136.002
+  - attack.t1098
+correlation:
+  type: temporal_ordered
+  rules:
+    - user_created
+    - added_to_privileged_group
+  group-by:
+    - account_sid
+  aliases:
+    account_sid:
+      user_created: TargetSid
+      added_to_privileged_group: MemberSid
+  timespan: 15m
+level: high

@@ -1,0 +1,23 @@
+name: SigmaHQ compatibility (weekly)
+
+# SigmaHQ adds rules and regression samples every week. Re-run the compatibility check
+# against the latest upstream so a new modifier or logsource shows up here quickly.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sigmahq:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e .
+      - run: git clone --depth 1 https://github.com/SigmaHQ/sigma.git "$RUNNER_TEMP/sigma"
+      - run: python scripts/sigmahq_regression.py "$RUNNER_TEMP/sigma" --verbose

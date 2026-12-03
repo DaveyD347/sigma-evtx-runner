@@ -1,0 +1,19 @@
+title: Discovery - whoami Execution
+id: 0eb582cd-5fec-403e-b7fe-177e53414d2c
+name: recon_whoami
+status: test
+description: whoami run by a user. Common and mostly harmless on its own; used by the discovery burst correlation.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.discovery
+  - attack.t1033
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    - Image|endswith: '\whoami.exe'
+    - OriginalFileName: 'whoami.exe'
+  condition: selection
+level: low

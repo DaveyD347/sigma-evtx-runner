@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sigma-evtx-runner"
+dynamic = ["version"]
+description = "Run Sigma detection and correlation rules against Windows event logs (EVTX, JSON, CSV) and report the hits."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Dave Alexis" }]
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+keywords = ["sigma", "evtx", "dfir", "threat-hunting", "detection-engineering", "blue-team", "sysmon", "windows"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+    "Environment :: Console",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+sigma-evtx = "sigma_evtx.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/DaveyD347/sigma-evtx-runner"
+
+[tool.setuptools.dynamic]
+version = { attr = "sigma_evtx.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

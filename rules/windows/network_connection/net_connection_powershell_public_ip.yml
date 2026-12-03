@@ -1,0 +1,40 @@
+title: PowerShell Connects to a Public IP Address
+id: a6afd721-038d-4bf5-a482-83d402f8ec5b
+status: experimental
+description: A PowerShell process made an outbound connection to an address outside private, loopback and link-local ranges.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.command_and_control
+  - attack.t1071.001
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+    Initiated: 'true'
+  filter_main_private:
+    DestinationIp|cidr:
+      - '10.0.0.0/8'
+      - '172.16.0.0/12'
+      - '192.168.0.0/16'
+      - '127.0.0.0/8'
+      - '169.254.0.0/16'
+      - '::1/128'
+      - 'fe80::/10'
+      - 'fc00::/7'
+  filter_main_lab:
+    # Documentation range used by this repository's sample network as "internal".
+    DestinationIp|cidr: '192.0.2.0/24'
+  condition: selection and not 1 of filter_main_*
+fields:
+  - Image
+  - DestinationIp
+  - DestinationPort
+  - DestinationHostname
+level: medium

@@ -1,0 +1,17 @@
+title: Ignore SCCM Client Running Encoded PowerShell
+id: fd750cc2-591a-44e6-bc25-793fa01cad4a
+description: |
+  The Configuration Manager client (CcmExec.exe) launches PowerShell with
+  -EncodedCommand for compliance scripts. This global filter removes those from the
+  encoded command rule without editing the rule itself.
+author: DaveyD347
+date: 2026-12-03
+logsource:
+  product: windows
+  category: process_creation
+filter:
+  rules:
+    - b0b9bee0-890a-47ec-bf60-0f5befc2275d
+  selection:
+    ParentImage|endswith: '\CCM\CcmExec.exe'
+  condition: selection

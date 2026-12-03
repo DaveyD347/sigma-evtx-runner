@@ -1,0 +1,29 @@
+title: PowerShell Download Cradle in Script Block
+id: eb322dd0-b3f3-4d6d-a6f4-daa93a6e87aa
+status: test
+description: Script block text that downloads content and executes it in memory.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.command_and_control
+  - attack.t1105
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection_download:
+    ScriptBlockText|contains:
+      - 'Net.WebClient'
+      - 'DownloadString('
+      - 'DownloadData('
+      - 'Invoke-WebRequest'
+      - 'iwr '
+      - 'Start-BitsTransfer'
+  selection_exec:
+    ScriptBlockText|re|i: '(\biex\b|invoke-expression|\[scriptblock\]::create)'
+  condition: all of selection_*
+fields:
+  - ScriptBlockText
+level: high

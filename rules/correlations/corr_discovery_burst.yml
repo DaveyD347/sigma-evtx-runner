@@ -1,0 +1,24 @@
+title: Discovery Burst - Several Recon Commands in a Short Time
+id: 51e3a303-0af3-4148-9032-bc4981886347
+status: test
+description: The same user on the same host ran at least two different reconnaissance commands within 5 minutes.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.discovery
+  - attack.t1033
+  - attack.t1069.002
+  - attack.t1482
+correlation:
+  type: temporal
+  rules:
+    - recon_whoami
+    - recon_domain_admins
+    - recon_nltest
+  group-by:
+    - Computer
+    - User
+  timespan: 5m
+  condition:
+    gte: 2
+level: medium

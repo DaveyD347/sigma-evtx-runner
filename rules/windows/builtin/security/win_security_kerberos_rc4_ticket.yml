@@ -1,0 +1,26 @@
+title: Kerberos Service Ticket Requested With RC4
+id: 5f163a21-2de7-41d4-8537-bf76f9feaa4e
+name: kerberos_rc4_service_ticket
+status: test
+description: |
+  A TGS was issued with RC4-HMAC encryption (0x17) for a user service account. One
+  ticket is normal in mixed environments; a burst for many SPNs is Kerberoasting
+  (see the correlation rule).
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.credential_access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+    Status: '0x0'
+  filter_main_machine_and_krbtgt:
+    - ServiceName|endswith: '$'
+    - ServiceName: 'krbtgt'
+  condition: selection and not 1 of filter_main_*
+level: low

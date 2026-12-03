@@ -1,0 +1,24 @@
+title: Successful Network Logon
+id: d856eec0-4708-4eb9-b933-69db8019911a
+name: network_logon
+status: stable
+description: A successful network (type 3) logon from a remote address. Only reported through correlations.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.initial_access
+  - attack.t1078
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 3
+  filter_main_local:
+    IpAddress:
+      - '-'
+      - '127.0.0.1'
+      - '::1'
+  condition: selection and not filter_main_local
+level: informational

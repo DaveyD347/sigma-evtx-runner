@@ -1,0 +1,36 @@
+title: Service Installed That Runs a Shell or Lives in a Writable Path
+id: 8cdcc5fa-8341-434e-8b3e-2f6944c34310
+status: test
+description: |
+  A new service (System 7045) whose binary path starts a command shell or points at
+  ADMIN$/Temp/Public. This is how PsExec-style tools and Impacket's smbexec run
+  commands remotely.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.lateral_movement
+  - attack.t1569.002
+  - attack.persistence
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  selection_eid:
+    Provider_Name: 'Service Control Manager'
+    EventID: 7045
+  selection_path:
+    ImagePath|contains:
+      - 'cmd.exe /c'
+      - 'cmd /c'
+      - '%COMSPEC%'
+      - 'powershell'
+      - '\ADMIN$\'
+      - '\Windows\Temp\'
+      - '\Users\Public\'
+  condition: all of selection_*
+fields:
+  - ServiceName
+  - ImagePath
+  - AccountName
+level: high

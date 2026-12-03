@@ -1,0 +1,32 @@
+title: Run Key Points at a User-Writable or Script Path
+id: dc97b470-3be1-44cb-bf6e-ac5873c9a6d0
+status: test
+description: A Run or RunOnce value was set to a program in a user-writable folder or to a script host, a common persistence pattern.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection_key:
+    TargetObject|contains:
+      - '\Software\Microsoft\Windows\CurrentVersion\Run\'
+      - '\Software\Microsoft\Windows\CurrentVersion\RunOnce\'
+  selection_details:
+    Details|contains:
+      - '\AppData\'
+      - '\Users\Public\'
+      - '\ProgramData\'
+      - '\Temp\'
+      - 'powershell'
+      - 'mshta'
+      - 'wscript'
+  condition: all of selection_*
+fields:
+  - TargetObject
+  - Details
+  - Image
+level: high

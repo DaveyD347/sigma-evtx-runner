@@ -1,0 +1,65 @@
+title: Suspicious Process Access to LSASS
+id: e4e3399d-3489-408d-917b-a88ecad8dae6
+status: test
+description: |
+  A process opened lsass.exe with an access mask that allows reading its memory
+  (PROCESS_VM_READ), as Mimikatz, procdump and similar tools do. Security products
+  and Windows components that legitimately do this are filtered out.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|endswith:
+      - '10'
+      - '30'
+      - '50'
+      - '70'
+      - '90'
+      - 'B0'
+      - 'D0'
+      - 'F0'
+      - '18'
+      - '38'
+      - '58'
+      - '78'
+      - '98'
+      - 'B8'
+      - 'D8'
+      - 'F8'
+      - '1A'
+      - '3A'
+      - '5A'
+      - '7A'
+      - '9A'
+      - 'BA'
+      - 'DA'
+      - 'FA'
+      - '0x14C2'
+      - 'FF'
+  filter_main_system:
+    SourceImage|startswith:
+      - 'C:\Windows\System32\'
+      - 'C:\Windows\SysWOW64\'
+    SourceImage|endswith:
+      - '\wininit.exe'
+      - '\csrss.exe'
+      - '\svchost.exe'
+      - '\lsm.exe'
+      - '\MsMpEng.exe'
+      - '\taskmgr.exe'
+  filter_main_defender:
+    SourceImage|startswith: 'C:\ProgramData\Microsoft\Windows Defender\Platform\'
+    SourceImage|endswith: '\MsMpEng.exe'
+  condition: selection and not 1 of filter_main_*
+fields:
+  - SourceImage
+  - GrantedAccess
+  - CallTrace
+level: high

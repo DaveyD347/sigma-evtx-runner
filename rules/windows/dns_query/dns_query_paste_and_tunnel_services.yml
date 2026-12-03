@@ -1,0 +1,33 @@
+title: DNS Query for Paste Site or Tunnelling Service
+id: e8114521-7201-49f7-8f5b-889204cc7fbc
+status: experimental
+description: A process resolved a paste site or reverse-tunnel service domain often used for staging payloads or C2.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.command_and_control
+  - attack.t1102
+  - attack.t1572
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    QueryName|endswith:
+      - 'pastebin.com'
+      - 'paste.ee'
+      - 'ghostbin.co'
+      - 'ngrok.io'
+      - 'ngrok-free.app'
+      - 'trycloudflare.com'
+      - 'serveo.net'
+  filter_optional_browsers:
+    Image|endswith:
+      - '\chrome.exe'
+      - '\msedge.exe'
+      - '\firefox.exe'
+  condition: selection and not 1 of filter_optional_*
+fields:
+  - Image
+  - QueryName
+level: medium

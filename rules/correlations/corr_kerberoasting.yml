@@ -1,0 +1,20 @@
+title: Kerberoasting - RC4 Tickets for Many SPNs
+id: 8c602e32-286c-4051-b3dd-82514bccc150
+status: test
+description: One source requested RC4 service tickets for at least 3 different service accounts within 5 minutes.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.credential_access
+  - attack.t1558.003
+correlation:
+  type: value_count
+  rules:
+    - kerberos_rc4_service_ticket
+  group-by:
+    - IpAddress
+  timespan: 5m
+  condition:
+    field: ServiceName
+    gte: 3
+level: high

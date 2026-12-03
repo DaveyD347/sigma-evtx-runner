@@ -1,0 +1,23 @@
+title: Password Spray Followed by a Successful Logon
+id: a722a18d-2b4e-46b8-a326-490ad1c83788
+status: test
+description: |
+  A password spray from an address, followed within 30 minutes by a successful network
+  logon from the same address. This chains two correlations: the spray rule is itself
+  a value_count correlation.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.credential_access
+  - attack.t1110.003
+  - attack.initial_access
+  - attack.t1078
+correlation:
+  type: temporal_ordered
+  rules:
+    - password_spray
+    - network_logon
+  group-by:
+    - IpAddress
+  timespan: 30m
+level: critical

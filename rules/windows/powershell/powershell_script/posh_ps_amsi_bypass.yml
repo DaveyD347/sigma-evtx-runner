@@ -1,0 +1,25 @@
+title: AMSI Bypass Attempt in PowerShell Script Block
+id: 6918e545-6c56-4585-9513-e37f77e23147
+status: stable
+description: Script block logging (4104) captured a known in-memory AMSI bypass.
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection_reflection:
+    ScriptBlockText|contains|all:
+      - 'System.Management.Automation.AmsiUtils'
+      - 'amsiInitFailed'
+  selection_patch:
+    ScriptBlockText|contains|all:
+      - 'AmsiScanBuffer'
+      - 'VirtualProtect'
+  condition: 1 of selection_*
+fields:
+  - ScriptBlockText
+level: high

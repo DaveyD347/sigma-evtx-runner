@@ -1,0 +1,29 @@
+title: NTDS.dit Copy via ntdsutil IFM
+id: 3f5ea926-3e33-472a-9c34-1ac8368f9703
+status: stable
+description: |
+  ntdsutil "ac i ntds" "ifm" "create full" writes a copy of the Active Directory
+  database and SYSTEM hive, which contain every domain password hash. On a domain
+  controller without Sysmon this still fires from Security event 4688.
+references:
+  - https://attack.mitre.org/techniques/T1003/003/
+author: DaveyD347
+date: 2026-12-03
+tags:
+  - attack.credential_access
+  - attack.t1003.003
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith: '\ntdsutil.exe'
+  selection_ifm:
+    CommandLine|contains: 'ifm'
+  condition: all of selection_*
+fields:
+  - CommandLine
+  - User
+falsepositives:
+  - Planned IFM media creation when promoting a domain controller
+level: high
